@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Download, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { useInstallPrompt } from '../hooks/useInstallPrompt';
 import { useTheme } from '../hooks/useTheme';
 import { cn } from '../utils/cn';
 import { CommandPalette } from './CommandPalette';
@@ -18,6 +19,7 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
+  const { canInstall, promptInstall } = useInstallPrompt();
   const [open, setOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
@@ -84,6 +86,18 @@ export const Navbar: React.FC = () => {
             >
               {theme === 'dark' ? <Sun className="h-4 w-4 text-amber-300" /> : <Moon className="h-4 w-4" />}
             </button>
+
+            {canInstall && (
+              <button
+                type="button"
+                onClick={promptInstall}
+                className="hidden btn-accent !px-3 !py-2 text-xs md:inline-flex"
+                title="Install FileNest as an app"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Install
+              </button>
+            )}
 
             <Link to="/dashboard" className="hidden btn-secondary !px-3.5 !py-2 text-xs sm:inline-flex">
               Dashboard

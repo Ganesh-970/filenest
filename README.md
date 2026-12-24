@@ -1,8 +1,34 @@
-# FileNest
+<p align="center">
+  <img src="assets/filenest-logo.png" alt="FileNest Logo" width="96" />
+</p>
 
-**Everything Your Files Need. In One Place.**
+<h1 align="center">FileNest</h1>
 
-FileNest is an all-in-one, privacy-first file productivity platform combining **PDF Studio**, **Image Studio**, **Document Studio**, **AI Studio**, **Batch Processing**, and a real **Workspace Dashboard** in a single modern SaaS web application.
+<p align="center">
+  <strong>Everything Your Files Need. In One Place.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Ganesh-970/filenest/releases/latest">
+    <img src="https://img.shields.io/badge/Release-v1.0.0-6366f1?style=flat-square" alt="Latest Release" />
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Android%20(PWA)-18181b?style=flat-square" alt="Platforms" />
+</p>
+
+FileNest is an all-in-one, privacy-first file productivity platform combining **PDF Studio**, **Image Studio**, **Document Studio**, **File Utilities**, **AI Studio**, **Batch Processing**, and a real **Workspace Dashboard** in a single modern Carbon Dark web application.
+
+---
+
+## Download & Install (Windows, macOS, Android)
+
+Grab the latest install bundles from the **[GitHub Releases](https://github.com/Ganesh-970/filenest/releases/latest)** page:
+
+| Platform | Package | How to Install |
+| --- | --- | --- |
+| **Windows** | `FileNest-Windows-v1.0.0.zip` | Extract and double-click `Install-FileNest.bat`. Creates a Desktop shortcut with the official FileNest `.ico` icon. |
+| **macOS** | `FileNest-macOS-v1.0.0.zip` | Extract, run `chmod +x *.command && ./Install-FileNest.command`, then launch `Start-FileNest.command` (or Safari → **Add to Dock**). |
+| **Android** | `FileNest-Android-PWA-v1.0.0.zip` | Installable **PWA** icon/manifest pack (not a signed native `.apk`). Open your hosted/LAN FileNest URL in Chrome → **Install app**. |
+| **All** | `FileNest-Logo-Pack-v1.0.0.zip` | Official rounded PNG, maskable Android icon, Apple Touch icon, favicons, and Windows `.ico`. |
 
 ---
 
