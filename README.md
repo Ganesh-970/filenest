@@ -10,25 +10,27 @@
 
 <p align="center">
   <a href="https://github.com/Ganesh-970/filenest/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v1.0.0-6366f1?style=flat-square" alt="Latest Release" />
+    <img src="https://img.shields.io/badge/Release-v1.1.0-6366f1?style=flat-square" alt="Latest Release" />
   </a>
-  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Android%20(PWA)-18181b?style=flat-square" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Platform-Windows%20.EXE%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20PWA-18181b?style=flat-square" alt="Platforms" />
 </p>
 
 FileNest is an all-in-one, privacy-first file productivity platform combining **PDF Studio**, **Image Studio**, **Document Studio**, **File Utilities**, **AI Studio**, **Batch Processing**, and a real **Workspace Dashboard** in a single modern Carbon Dark web application.
 
 ---
 
-## Download & Install (Windows, macOS, Android)
+## Download & Install (Direct Downloads — No ZIP Needed)
 
-Grab the latest install bundles from the **[GitHub Releases](https://github.com/Ganesh-970/filenest/releases/latest)** page:
+Grab the latest installers straight from **[GitHub Releases](https://github.com/Ganesh-970/filenest/releases/latest)**:
 
-| Platform | Package | How to Install |
+| Platform | Direct Download | How to Install |
 | --- | --- | --- |
-| **Windows** | `FileNest-Windows-v1.0.0.zip` | Extract and double-click `Install-FileNest.bat`. Creates a Desktop shortcut with the official FileNest `.ico` icon. |
-| **macOS** | `FileNest-macOS-v1.0.0.zip` | Extract, run `chmod +x *.command && ./Install-FileNest.command`, then launch `Start-FileNest.command` (or Safari → **Add to Dock**). |
-| **Android** | `FileNest-Android-PWA-v1.0.0.zip` | Installable **PWA** icon/manifest pack (not a signed native `.apk`). Open your hosted/LAN FileNest URL in Chrome → **Install app**. |
-| **All** | `FileNest-Logo-Pack-v1.0.0.zip` | Official rounded PNG, maskable Android icon, Apple Touch icon, favicons, and Windows `.ico`. |
+| **Windows** | **[`FileNest-Setup-v1.1.0.exe`](https://github.com/Ganesh-970/filenest/releases/download/v1.1.0/FileNest-Setup-v1.1.0.exe)** | Double-click `.exe` → click **Install & Launch FileNest**. Creates a Desktop shortcut with the official app icon. |
+| **macOS** | **[`Install-FileNest.command`](https://github.com/Ganesh-970/filenest/releases/download/v1.1.0/Install-FileNest.command)** | Run `chmod +x Install-FileNest.command && ./Install-FileNest.command` (or Safari → **File → Add to Dock**). |
+| **Linux** | **[`Install-FileNest.sh`](https://github.com/Ganesh-970/filenest/releases/download/v1.1.0/Install-FileNest.sh)** | Run `chmod +x Install-FileNest.sh && ./Install-FileNest.sh`. |
+| **Android** | **Installable PWA** *(no `.apk`)* | Open your hosted/LAN FileNest URL in Chrome → **⋮ → Install app**. |
+
+> **Note:** Native macOS `.dmg` and signed Android `.apk` builds require macOS Xcode / Android SDK toolchains respectively and are not bundled here. The Windows `.exe` is a real native C# WinForms GUI installer/launcher compiled from [`installer/windows/FileNestSetup.cs`](installer/windows/FileNestSetup.cs).
 
 ---
 
