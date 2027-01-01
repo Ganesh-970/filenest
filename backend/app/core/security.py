@@ -18,18 +18,32 @@ TEXT_EXTENSIONS = {".txt"}
 MARKDOWN_EXTENSIONS = {".md", ".markdown"}
 
 _SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9._-]+")
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]")
+_WINDOWS_RESERVED_NAMES = {
+    "CON",
+    "PRN",
+    "AUX",
+    "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
 
 
 def sanitize_filename(filename: str | None, fallback: str = "file") -> str:
-    """Return a clean filename with no directory traversal components."""
-    raw = (filename or "").replace("\\", "/").split("/")[-1].strip()
+    """Return a clean filename with no directory traversal or reserved OS names."""
+    cleaned = _CONTROL_CHARS_RE.sub("", filename or "")
+    raw = cleaned.replace("\\", "/").split("/")[-1].strip()
     if not raw or raw in {".", ".."}:
         return fallback
     stem = Path(raw).stem
     suffix = Path(raw).suffix.lower()
     clean_stem = _SAFE_NAME_RE.sub("_", stem).strip("._-") or fallback
+    if clean_stem.split(".")[0].upper() in _WINDOWS_RESERVED_NAMES:
+        clean_stem = f"file_{clean_stem}"
     clean_stem = clean_stem[:100]
     clean_suffix = re.sub(r"[^a-z0-9.]", "", suffix)[:12]
+    if clean_suffix == ".":
+        clean_suffix = ""
     return f"{clean_stem}{clean_suffix}" if clean_suffix else clean_stem
 
 
