@@ -148,4 +148,4 @@ npm --prefix frontend run build
 - Sanitized filenames prevent path traversal; isolated temp directories are purged after each request.
 - Downloadable artifacts auto-expire (`FILENEST_ARTIFACT_TTL_MINUTES`, default `30m`) with `X-Content-Type-Options: nosniff`.
 - SQLite dashboard history stores **metadata only** — never document contents.
-- See [SECURITY.md](SECURITY.md), [ADR-001](docs/adr/001-local-first-validation-and-ephemeral-isolation.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [LICENSE](LICENSE).
+- See [SECURITY.md](SECURITY.md), [Security Limitations](docs/SECURITY_LIMITATIONS.md), [ADR-001](docs/adr/001-local-first-validation-and-ephemeral-isolation.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [LICENSE](LICENSE).
