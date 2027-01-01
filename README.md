@@ -9,6 +9,9 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Ganesh-970/filenest/actions/workflows/ci.yml">
+    <img src="https://github.com/Ganesh-970/filenest/actions/workflows/ci.yml/badge.svg" alt="CI Status" />
+  </a>
   <a href="https://github.com/Ganesh-970/filenest/releases/latest">
     <img src="https://img.shields.io/badge/release-v1.1.0-6366f1?style=flat-square&labelColor=09090b" alt="Release v1.1.0" />
   </a>
@@ -145,3 +148,4 @@ npm --prefix frontend run build
 - Sanitized filenames prevent path traversal; isolated temp directories are purged after each request.
 - Downloadable artifacts auto-expire (`FILENEST_ARTIFACT_TTL_MINUTES`, default `30m`) with `X-Content-Type-Options: nosniff`.
 - SQLite dashboard history stores **metadata only** — never document contents.
+- See [SECURITY.md](SECURITY.md), [ADR-001](docs/adr/001-local-first-validation-and-ephemeral-isolation.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [LICENSE](LICENSE).
