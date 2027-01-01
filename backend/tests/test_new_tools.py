@@ -109,3 +109,35 @@ def test_create_inspect_and_extract_zip(client):
     assert r_ex.status_code == 200
     dl = client.get(r_ex.json()["download_url"])
     assert dl.content == txt
+
+
+def test_zip_validation_and_error_responses(client):
+    r_bad_ext = client.post(
+        "/api/utilities/inspect-zip",
+        files={"file": ("not_zip.txt", b"hello", "text/plain")},
+    )
+    assert r_bad_ext.status_code == 400
+
+    r_spoof = client.post(
+        "/api/utilities/extract-zip-entry",
+        files={"file": ("spoofed.zip", b"definitely not a zip", "application/zip")},
+        data={"entry_name": "hello.txt"},
+    )
+    assert r_spoof.status_code == 400
+
+    big_zip = b"PK\x03\x04" + (b"0" * (2 * 1024 * 1024 + 1024))
+    r_big = client.post(
+        "/api/utilities/inspect-zip",
+        files={"file": ("huge.zip", big_zip, "application/zip")},
+    )
+    assert r_big.status_code == 413
+
+    buf = BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("exists.txt", b"ok")
+    r_missing = client.post(
+        "/api/utilities/extract-zip-entry",
+        files={"file": ("ok.zip", buf.getvalue(), "application/zip")},
+        data={"entry_name": "missing.txt"},
+    )
+    assert r_missing.status_code == 404
