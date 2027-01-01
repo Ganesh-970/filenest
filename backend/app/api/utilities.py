@@ -6,7 +6,13 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
 from app.core.config import get_settings
-from app.core.security import ZIP_EXTENSIONS, read_validated_upload, safe_stem, sanitize_filename
+from app.core.security import (
+    ZIP_EXTENSIONS,
+    read_streamed_bytes,
+    read_validated_upload,
+    safe_stem,
+    sanitize_filename,
+)
 from app.processors.utilities.zip_ops import (
     create_zip_archive,
     extract_single_zip_entry,
@@ -34,14 +40,9 @@ async def api_create_zip(
     total_size = 0
     for f in files:
         name = sanitize_filename(f.filename, "file")
-        data = await f.read()
+        data = await read_streamed_bytes(f, settings.max_file_size_bytes, name, allow_empty=True)
         if not data:
             continue
-        if len(data) > settings.max_file_size_bytes:
-            raise HTTPException(
-                status_code=413,
-                detail=f"File '{name}' exceeds the {settings.filenest_max_file_size_mb} MB limit.",
-            )
         loaded.append((data, name))
         total_size += len(data)
 

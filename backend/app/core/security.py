@@ -119,6 +119,36 @@ def validate_magic_bytes(content: bytes, ext: str) -> None:
             raise HTTPException(status_code=400, detail="Text file appears to contain binary data.")
 
 
+async def read_streamed_bytes(
+    upload: UploadFile,
+    max_bytes: int,
+    safe_name: str = "file",
+    *,
+    allow_empty: bool = False,
+) -> bytes:
+    """Read an UploadFile in 1 MiB chunks and abort early with 413 if it exceeds max_bytes."""
+    chunks: list[bytes] = []
+    total = 0
+    chunk_size = 1024 * 1024
+    while True:
+        chunk = await upload.read(chunk_size)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            max_mb = round(max_bytes / (1024 * 1024), 1)
+            raise HTTPException(
+                status_code=413,
+                detail=f"File '{safe_name}' exceeds the maximum allowed size of {max_mb} MB.",
+            )
+        chunks.append(chunk)
+
+    data = b"".join(chunks)
+    if total == 0 and not allow_empty:
+        raise HTTPException(status_code=400, detail=f"File '{safe_name}' is empty (0 bytes).")
+    return data
+
+
 async def read_validated_upload(
     upload: UploadFile,
     allowed_extensions: set[str],
@@ -142,25 +172,7 @@ async def read_validated_upload(
             detail=f"Unsupported file format '{ext or 'unknown'}' for '{safe_name}'. Allowed formats: {allowed_str}.",
         )
 
-    chunks: list[bytes] = []
-    total = 0
-    chunk_size = 1024 * 1024
-    while True:
-        chunk = await upload.read(chunk_size)
-        if not chunk:
-            break
-        total += len(chunk)
-        if total > limit:
-            max_mb = round(limit / (1024 * 1024), 1)
-            raise HTTPException(
-                status_code=413,
-                detail=f"File '{safe_name}' exceeds the maximum allowed size of {max_mb} MB.",
-            )
-        chunks.append(chunk)
-
-    data = b"".join(chunks)
-    if total == 0:
-        raise HTTPException(status_code=400, detail=f"File '{safe_name}' is empty (0 bytes).")
+    data = await read_streamed_bytes(upload, limit, safe_name)
 
     if check_magic:
         validate_magic_bytes(data, ext)
