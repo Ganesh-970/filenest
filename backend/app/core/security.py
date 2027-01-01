@@ -16,6 +16,7 @@ PPTX_EXTENSIONS = {".pptx"}
 XLSX_EXTENSIONS = {".xlsx"}
 TEXT_EXTENSIONS = {".txt"}
 MARKDOWN_EXTENSIONS = {".md", ".markdown"}
+ZIP_EXTENSIONS = {".zip"}
 
 _SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9._-]+")
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]")
@@ -105,6 +106,14 @@ def validate_magic_bytes(content: bytes, ext: str) -> None:
                     raise HTTPException(status_code=400, detail=f"Corrupt or invalid {ext} archive.")
         except zipfile.BadZipFile as exc:
             raise HTTPException(status_code=400, detail=f"Corrupt {ext} file: unable to open archive.") from exc
+    elif ext == ".zip":
+        if not content.startswith((b"PK\x03\x04", b"PK\x05\x06")):
+            raise HTTPException(status_code=400, detail="File is not a valid ZIP archive.")
+        try:
+            with zipfile.ZipFile(BytesIO(content)):
+                pass
+        except zipfile.BadZipFile as exc:
+            raise HTTPException(status_code=400, detail="Corrupt ZIP archive.") from exc
     elif ext in {".txt", ".md", ".markdown"}:
         if b"\x00" in content[:4096]:
             raise HTTPException(status_code=400, detail="Text file appears to contain binary data.")

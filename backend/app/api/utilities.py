@@ -6,7 +6,7 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 
 from app.core.config import get_settings
-from app.core.security import safe_stem, sanitize_filename
+from app.core.security import ZIP_EXTENSIONS, read_validated_upload, safe_stem, sanitize_filename
 from app.processors.utilities.zip_ops import (
     create_zip_archive,
     extract_single_zip_entry,
@@ -83,15 +83,7 @@ async def api_create_zip(
 
 @router.post("/inspect-zip")
 async def api_inspect_zip(file: UploadFile = File(...)) -> dict[str, object]:
-    settings = get_settings()
-    name = sanitize_filename(file.filename, "archive.zip")
-    if not name.lower().endswith(".zip"):
-        raise HTTPException(status_code=400, detail="Please upload a .zip archive file.")
-    data = await file.read()
-    if not data:
-        raise HTTPException(status_code=400, detail="Uploaded ZIP file is empty.")
-    if len(data) > settings.max_file_size_bytes:
-        raise HTTPException(status_code=413, detail=f"ZIP exceeds {settings.filenest_max_file_size_mb} MB limit.")
+    data, name, _ = await read_validated_upload(file, ZIP_EXTENSIONS)
     return await run_in_threadpool(inspect_zip_archive, data, name)
 
 
@@ -100,11 +92,7 @@ async def api_extract_zip_entry(
     file: UploadFile = File(...),
     entry_name: str = Form(...),
 ) -> dict[str, object]:
-    settings = get_settings()
-    name = sanitize_filename(file.filename, "archive.zip")
-    data = await file.read()
-    if not data or len(data) > settings.max_file_size_bytes:
-        raise HTTPException(status_code=400, detail="Invalid or oversized ZIP file.")
+    data, name, _ = await read_validated_upload(file, ZIP_EXTENSIONS)
     content, out_name = await run_in_threadpool(extract_single_zip_entry, data, name, entry_name)
     mime = mimetypes.guess_type(out_name)[0] or "application/octet-stream"
     artifact = store_artifact(content, out_name, mime)
